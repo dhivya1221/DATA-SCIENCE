@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head><title>Visuals</title></head>
+<body>
+  <h1>Generated Visuals</h1>
+  {% for img in images %}
+    <div>
+      <img src="{{ url_for('static', filename=img.replace('reports/','')) }}" style="max-width:700px;">
+    </div>
+  {% else %}
+    <p>No visuals yet. Generate report to create visuals.</p>
+  {% endfor %}
+  <p><a href="{{ url_for('index') }}">Back</a></p>
+</body>
+</html>
